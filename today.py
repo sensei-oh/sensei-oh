@@ -262,33 +262,28 @@ def corner_brackets(x: int, y: int, w: int, h: int, color: str, size: int = 8) -
 
 
 def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str:
-   
+    # 1. Core off-white lettering (Slanted Italic 'J' & 'S')
     core_dots = {
-        
+        # Italic J (1-dot forward shear from bottom to top)
         (0, 4), (0, 5), (0, 6),
-        (1, 5),
-        (2, 5),
-        (3, 5),
-        (4, 2), (4, 5),
-        (5, 2), (5, 5),
-        (6, 3), (6, 4),
-    
+        (1, 5), (2, 5), (3, 4), (4, 4),
+        (4, 1), (5, 1), (5, 3),
+        (6, 2),
+        # Italic S
         (0, 10), (0, 11), (0, 12),
-        (1, 8), (1, 9),
-        (2, 8), (2, 9),
-        (3, 9), (3, 10), (3, 11),
-        (4, 12), (4, 13),
-        (5, 12), (5, 13),
-        (6, 9), (6, 10), (6, 11),
+        (1, 9), (2, 9),
+        (3, 10), (3, 11),
+        (4, 12), (5, 11),
+        (6, 8), (6, 9), (6, 10),
     }
 
+    # 2. Rim-lit edge tips (Steel Blue on J, Dusty Rose-Pink on S)
+    blue_rim = {(0, 3), (0, 7), (4, 0), (5, 0), (6, 1), (6, 3)}
+    pink_rim = {(0, 9), (0, 13), (3, 12), (6, 7), (6, 11)}
 
-    blue_rim = {(0, 3), (4, 1), (5, 1), (6, 2), (6, 5)}
-    pink_rim = {(0, 9), (0, 13), (3, 12), (6, 8), (6, 12)}
-
-    
-    blue_dither = {(1, 3), (1, 4), (2, 4), (3, 4), (4, 4), (5, 4), (6, 1)}
-    pink_dither = {(1, 10), (1, 13), (2, 10), (3, 13), (4, 11), (5, 11), (6, 13)}
+    # 3. CRT halftone dither shadow cells tucked behind the slanted strokes
+    blue_dither = {(1, 4), (2, 4), (3, 3), (4, 3), (5, 2)}
+    pink_dither = {(1, 10), (2, 10), (3, 13), (4, 11), (5, 10)}
 
     circles = []
     step_x = 4.8
@@ -299,10 +294,10 @@ def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str
             cy = origin_y + r * step_y
             pos = (r, c)
 
-            
+            # Base inactive LED node
             circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["matrix_off"]}"/>')
 
-            
+            # CRT dithered micro-dots (clustered halftone shadow)
             if pos in blue_dither:
                 for dx, dy in [(-0.8, -0.8), (0.8, -0.8), (-0.8, 0.8), (0.8, 0.8)]:
                     circles.append(
@@ -314,7 +309,7 @@ def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str
                         f'<circle cx="{cx + dx:.1f}" cy="{cy + dy:.1f}" r="0.55" fill="{t["matrix_pink"]}" fill-opacity="0.55"/>'
                     )
 
-           
+            # Foreground lit LED dot
             if pos in core_dots:
                 circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["text_primary"]}"/>')
             elif pos in blue_rim:
