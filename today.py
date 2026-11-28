@@ -16,7 +16,7 @@ from pathlib import Path
 GITHUB_USERNAME = "sensei-oh"
 NODE_PREFIX = "01 //"
 NODE_TITLE = "Node: Janit Sarvaiya"
-BIRTH_DATE = datetime.date(2008, 9, 12)  # YYYY, M, D -> live UPTIME
+BIRTH_DATE = datetime.date(2008, 9, 12)
 
 # 2. System Ribbon (2x2 Grid)
 SYS_OS = "Windows 11"
@@ -28,7 +28,7 @@ SYS_IDE = "VS Code"
 PROG_LANGUAGES = ["JS"]
 MARKUP_LANGUAGES = ["HTML", "CSS"]
 SPOKEN_LANGUAGES = ["English", "Hindi", "Marathi"]
-FOCUS_TAGS = ["Web Dev", "Creative Dev"]  # Add future tags here
+FOCUS_TAGS = ["Web Dev", "Creative Dev"]
 PERSONAL_TAGS = ["Music", "Film", "Midnight Mode"]
 
 # 4. Comms Footer
@@ -45,44 +45,40 @@ CACHE_DIR = Path("cache")
 # 6. Theme Palettes (Dark = Neutral Charcoal-Black | Light = Inverted Crisp Slate)
 THEMES = {
     "dark": {
-        "canvas_bg": "#000000",       # Pitch-black outer canvas
-        "panel_bg": "#0c0c0c",        # Neutral charcoal-black section bodies & disc bezel mat
-        "header_band_bg": "#181818",  # Slightly lighter neutral charcoal section title bands
-        "border_color": "#25364d",    # Muted steel-blue module borders
-        "hairline_color": "#242424",  # Neutral dark grey internal row/cell dividers
-        "bracket_color": "#7aa2f7",   # Ice-blue corner brackets
-        "heading_pink": "#cf7f96",    # Dusty rose-pink section headers & '>' arrows
-        "metric_blue": "#7aa2f7",     # Ice-blue telemetry numbers
-        "accent_orange": "#d0952f",   # Burnt-orange micro-accents ('01 //' & 'LIVE' bar)
-        "loc_add": "#4ade80",         # Additions green
-        "matrix_blue": "#5882b8",     # Steel-blue 'J' LEDs
-        "matrix_pink": "#cf7f96",     # Dusty rose-pink 'S' LEDs
-        "matrix_off": "#1c1c1c",      # Subtle inactive LED dot fill on #0c0c0c header
-        "text_primary": "#e6e8ec",    # Crisp off-white values
-        "text_muted": "#737373",      # Neutral slate uppercase field labels
+        "canvas_bg": "#000000",
+        "panel_bg": "#0c0c0c",
+        "header_band_bg": "#181818",
+        "border_color": "#25364d",
+        "hairline_color": "#242424",
+        "bracket_color": "#7aa2f7",
+        "heading_pink": "#cf7f96",
+        "metric_blue": "#7aa2f7",
+        "accent_orange": "#d0952f",
+        "loc_add": "#4ade80",
+        "matrix_blue": "#5882b8",
+        "matrix_pink": "#cf7f96",
+        "matrix_off": "#1c1c1c",
+        "text_primary": "#e6e8ec",
+        "text_muted": "#737373",
     },
     "light": {
-        "canvas_bg": "#f6f8fa",       # Soft cool off-white outer canvas
-        "panel_bg": "#ffffff",        # Pure crisp white section bodies & disc bezel mat
-        "header_band_bg": "#eef1f5",  # Slightly shaded cool slate section title bands
-        "border_color": "#d0d7de",    # Cool slate module borders
-        "hairline_color": "#e5e9f0",  # Light grey internal row/cell dividers
-        "bracket_color": "#4a72a8",   # Steel-blue corner brackets
-        "heading_pink": "#b85d78",    # Deeper dusty rose-pink section headers & '>' arrows
-        "metric_blue": "#3a6fb0",     # Deep steel-blue telemetry numbers
-        "accent_orange": "#b87b1e",   # Rich amber-ochre micro-accents ('01 //' & 'LIVE' bar)
-        "loc_add": "#1a7f37",         # GitHub light additions green
-        "matrix_blue": "#4a72a8",     # Steel-blue 'J' LEDs
-        "matrix_pink": "#b85d78",     # Dusty rose-pink 'S' LEDs
-        "matrix_off": "#e5e9f0",      # Subtle inactive LED dot fill on #ffffff header
-        "text_primary": "#1f2328",    # Deep charcoal ink values
-        "text_muted": "#656d76",      # Muted slate uppercase field labels
+        "canvas_bg": "#f6f8fa",
+        "panel_bg": "#ffffff",
+        "header_band_bg": "#eef1f5",
+        "border_color": "#d0d7de",
+        "hairline_color": "#e5e9f0",
+        "bracket_color": "#4a72a8",
+        "heading_pink": "#b85d78",
+        "metric_blue": "#3a6fb0",
+        "accent_orange": "#b87b1e",
+        "loc_add": "#1a7f37",
+        "matrix_blue": "#4a72a8",
+        "matrix_pink": "#b85d78",
+        "matrix_off": "#e5e9f0",
+        "text_primary": "#1f2328",
+        "text_muted": "#656d76",
     },
 }
-
-# ==============================================================================
-# DATA FETCHING, CACHING & UPTIME CALCULATION
-# ==============================================================================
 
 TOKEN = os.environ.get("ACCESS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 
@@ -249,11 +245,6 @@ def fetch_github_stats() -> dict:
         "loc_del": f"-{deletions:,}",
     }
 
-
-# ==============================================================================
-# SVG COMPONENT BUILDERS (zeofr/zeofr 985x530 Canvas Dimensions)
-# ==============================================================================
-
 def corner_brackets(x: int, y: int, w: int, h: int, color: str, size: int = 8) -> str:
     x2, y2 = x + w, y + h
     return (
@@ -265,24 +256,30 @@ def corner_brackets(x: int, y: int, w: int, h: int, color: str, size: int = 8) -
 
 
 def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str:
-    j_dots = {
-        (0, 3), (0, 4), (0, 5), (0, 6),
+    core_dots = {
+        (0, 4), (0, 5), (0, 6),
         (1, 5), (1, 6),
         (2, 5), (2, 6),
         (3, 5), (3, 6),
-        (4, 1), (4, 2), (4, 5), (4, 6),
-        (5, 1), (5, 2), (5, 5), (5, 6),
-        (6, 2), (6, 3), (6, 4), (6, 5),
-    }
-    s_dots = {
-        (0, 9), (0, 10), (0, 11), (0, 12), (0, 13),
+        (4, 2), (4, 5), (4, 6),
+        (5, 2), (5, 5), (5, 6),
+        (6, 3), (6, 4),
+        (0, 10), (0, 11), (0, 12),
         (1, 8), (1, 9),
         (2, 8), (2, 9),
-        (3, 9), (3, 10), (3, 11), (3, 12),
+        (3, 9), (3, 10), (3, 11),
         (4, 12), (4, 13),
         (5, 12), (5, 13),
-        (6, 8), (6, 9), (6, 10), (6, 11), (6, 12),
+        (6, 9), (6, 10), (6, 11),
     }
+    
+    blue_rim = {(0, 3), (4, 1), (5, 1), (6, 2), (6, 5)}
+    pink_rim = {(0, 9), (0, 13), (3, 12), (6, 8), (6, 12)}
+
+    
+    blue_dither = {(1, 3), (1, 4), (2, 4), (3, 4), (4, 4), (5, 4), (6, 1)}
+    pink_dither = {(1, 10), (1, 13), (2, 10), (3, 13), (4, 11), (5, 11), (6, 13)}
+
     circles = []
     step_x = 4.8
     step_y = 4.4
@@ -290,13 +287,29 @@ def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str
         for c in range(15):
             cx = origin_x + c * step_x + 2.4
             cy = origin_y + r * step_y
-            if (r, c) in j_dots:
-                fill = t["matrix_blue"]
-            elif (r, c) in s_dots:
-                fill = t["matrix_pink"]
-            else:
-                fill = t["matrix_off"]
-            circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{fill}"/>')
+            pos = (r, c)
+
+
+            circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["matrix_off"]}"/>')
+
+            if pos in blue_dither:
+                for dx, dy in [(-0.8, -0.8), (0.8, -0.8), (-0.8, 0.8), (0.8, 0.8)]:
+                    circles.append(
+                        f'<circle cx="{cx + dx:.1f}" cy="{cy + dy:.1f}" r="0.55" fill="{t["matrix_blue"]}" fill-opacity="0.55"/>'
+                    )
+            elif pos in pink_dither:
+                for dx, dy in [(-0.8, -0.8), (0.8, -0.8), (-0.8, 0.8), (0.8, 0.8)]:
+                    circles.append(
+                        f'<circle cx="{cx + dx:.1f}" cy="{cy + dy:.1f}" r="0.55" fill="{t["matrix_pink"]}" fill-opacity="0.55"/>'
+                    )
+
+            if pos in core_dots:
+                circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["text_primary"]}"/>')
+            elif pos in blue_rim:
+                circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["matrix_blue"]}"/>')
+            elif pos in pink_rim:
+                circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["matrix_pink"]}"/>')
+
     return "\n    ".join(circles)
 
 
@@ -315,7 +328,6 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
     focus_str = " · ".join(FOCUS_TAGS)
     personal_str = " · ".join(PERSONAL_TAGS)
 
-    # Strict 1:1 square viewport (398x398) centered inside the right bezel stage (x=520..969, y=64..476)
     disc_layer = (
         f'<image href="{disc_uri}" x="545" y="71" width="398" height="398" preserveAspectRatio="xMidYMid meet"/>'
         if disc_uri
@@ -336,10 +348,8 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
     </pattern>
   </defs>
 
-  <!-- Outer Canvas (zeofr/zeofr 985x530) -->
   <rect width="985" height="530" fill="{t["canvas_bg"]}"/>
 
-  <!-- ==================== 1. TOP STATUS HEADER ==================== -->
   <rect x="16" y="11" width="953" height="44" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   {corner_brackets(16, 11, 953, 44, t["bracket_color"], 7)}
   <text x="30" y="38" class="mono" font-size="15.5" font-weight="700">
@@ -347,7 +357,6 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
   </text>
   {build_js_dot_matrix(t, 880, 20)}
 
-  <!-- ==================== 2. LEFT COLUMN: SYSTEM 2x2 ==================== -->
   <rect x="16" y="64" width="492" height="56" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   {corner_brackets(16, 64, 492, 56, t["bracket_color"], 7)}
   <line x1="258" y1="64" x2="258" y2="120" stroke="{t["hairline_color"]}" stroke-width="1"/>
@@ -358,46 +367,38 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
   <text x="30" y="110" class="mono"><tspan class="label">KERNEL // </tspan><tspan class="val">{esc(SYS_KERNEL)}</tspan></text>
   <text x="270" y="110" class="mono"><tspan class="label">IDE // </tspan><tspan class="val">{esc(SYS_IDE)}</tspan></text>
 
-  <!-- ==================== 3. LEFT COLUMN: // DOSSIER ==================== -->
   <rect x="16" y="129" width="492" height="199" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   <rect x="16.5" y="129.5" width="491" height="27.5" fill="{t["header_band_bg"]}"/>
   {corner_brackets(16, 129, 492, 199, t["bracket_color"], 7)}
   <text x="30" y="148" class="mono sec-title">// DOSSIER</text>
   <line x1="16" y1="157" x2="508" y2="157" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
-  <!-- Row 1: LANGUAGES -->
   <text x="30" y="176" class="mono label">LANGUAGES</text>
   <text x="150" y="176" class="mono val"><tspan fill="{t["heading_pink"]}" font-weight="700">&gt; </tspan><tspan fill="{t["text_muted"]}" font-size="12">PROG   </tspan><tspan>{esc(prog_str)}</tspan></text>
   <text x="150" y="195" class="mono val"><tspan fill="{t["heading_pink"]}" font-weight="700">&gt; </tspan><tspan fill="{t["text_muted"]}" font-size="12">MARKUP </tspan><tspan>{esc(markup_str)}</tspan></text>
   <line x1="16" y1="205" x2="508" y2="205" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
-  <!-- Row 2: SPOKEN -->
   <text x="30" y="225" class="mono label">SPOKEN</text>
   <text x="150" y="225" class="mono val">{esc(spoken_str)}</text>
   <line x1="16" y1="236" x2="508" y2="236" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
-  <!-- Row 3: UPTIME -->
   <text x="30" y="256" class="mono label">UPTIME</text>
   <text x="150" y="256" class="mono val">{esc(uptime_str)}</text>
   <line x1="16" y1="267" x2="508" y2="267" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
-  <!-- Row 4: FOCUS -->
   <text x="30" y="287" class="mono label">FOCUS</text>
   <text x="150" y="287" class="mono val">{esc(focus_str)}</text>
   <line x1="16" y1="298" x2="508" y2="298" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
-  <!-- Row 5: PERSONAL -->
   <text x="30" y="318" class="mono label">PERSONAL</text>
   <text x="150" y="318" class="mono val">{esc(personal_str)}</text>
 
-  <!-- ==================== 4. LEFT COLUMN: // TELEMETRY ==================== -->
   <rect x="16" y="337" width="492" height="139" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   <rect x="16.5" y="337.5" width="491" height="27.5" fill="{t["header_band_bg"]}"/>
   {corner_brackets(16, 337, 492, 139, t["bracket_color"], 7)}
   <text x="30" y="356" class="mono sec-title">// TELEMETRY</text>
   <line x1="16" y1="365" x2="508" y2="365" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
-  <!-- 2x2 Telemetry Grid -->
   <line x1="258" y1="365" x2="258" y2="449" stroke="{t["hairline_color"]}" stroke-width="1"/>
   <line x1="16" y1="407" x2="508" y2="407" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
@@ -418,18 +419,15 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
     <tspan fill="{t["heading_pink"]}" font-size="11.5">{esc(stats["loc_del"])})</tspan>
   </text>
 
-  <!-- Hatched LIVE Progress Bar -->
   <line x1="16" y1="449" x2="508" y2="449" stroke="{t["hairline_color"]}" stroke-width="1"/>
   <rect x="30" y="457" width="426" height="10" fill="{t["canvas_bg"]}" stroke="{t["accent_orange"]}" stroke-width="0.9"/>
   <rect x="32" y="459" width="352" height="6" fill="url(#live-hatch-{theme_name})"/>
   <text x="494" y="466" class="mono" fill="{t["accent_orange"]}" font-size="11" font-weight="700" text-anchor="end">LIVE</text>
 
-  <!-- ==================== 5. RIGHT COLUMN: 1:1 VINYL DISC STAGE ==================== -->
   <rect x="520" y="64" width="449" height="412" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   {corner_brackets(520, 64, 449, 412, t["bracket_color"], 9)}
   {disc_layer}
 
-  <!-- ==================== 6. BOTTOM FULL-WIDTH ROW: // COMMS ==================== -->
   <rect x="16" y="485" width="953" height="34" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   <rect x="16.5" y="485.5" width="107.5" height="33" fill="{t["header_band_bg"]}"/>
   {corner_brackets(16, 485, 953, 34, t["bracket_color"], 7)}
