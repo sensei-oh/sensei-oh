@@ -43,11 +43,11 @@ jobs:
 
       - name: Commit updated SVGs and cache
         run: |
-          git config user.name "Janit Sarvaiya (github-actions[bot])"
+          git config user.name "sensei-oh(github-actions[bot])"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dark_mode.svg light_mode.svg cache/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(readme): update dark and light telemetry HUDs" -m "Co-authored-by: Janit Sarvaiya <janit.sarvaiya1208@gmail.com>"
+            git commit -m "chore(readme): update dark and light telemetry HUDs"
             git pull --rebase -X theirs origin main
             git push
           fi
