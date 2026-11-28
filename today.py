@@ -3,13 +3,20 @@ import calendar
 import datetime
 import hashlib
 import html
+import io
 import json
 import os
+import re
 import urllib.request
 from pathlib import Path
 
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
 # ==============================================================================
-# PROFILE CONFIGURATION BLOCK (EDIT YOUR INFO HERE)
+# //PROFILE CONFIGURATION BLOCK (EDIT YOUR INFO HERE)
 # ==============================================================================
 
 # 1. //DOSSIER
@@ -31,7 +38,7 @@ SPOKEN_LANGUAGES = ["English", "Hindi", "Marathi"]
 FOCUS_TAGS = ["Web Dev", "Creative Dev"]  # Add future tags here
 PERSONAL_TAGS = ["Music", "Film", "Midnight Mode"]
 
-# 4. Comms Footer
+# 4. //COMMS Footer
 COMMS_EMAIL = "janit.sarvaiya1208@gmail.com"
 COMMS_GITHUB = "sensei-oh"
 COMMS_LINKEDIN = "janit-x"
@@ -257,62 +264,65 @@ def corner_brackets(x: int, y: int, w: int, h: int, color: str, size: int = 8) -
     )
 
 
-def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str:
+def build_js_dot_matrix(t: dict, theme_name: str, origin_x: int = 880, origin_y: int = 20) -> str:
     core_dots = {
         (0, 4), (0, 5), (0, 6),
         (1, 5), (2, 5), (3, 4), (4, 4),
         (4, 1), (5, 1), (5, 3),
         (6, 2),
-        (0, 11), (0, 12), (0, 13),
-        (1, 10), (2, 10),
-        (3, 10), (3, 11),
-        (4, 12), (5, 11),
+        (0, 10), (0, 11), (0, 12),
+        (1, 9), (2, 9),
+        (3, 9), (3, 10), (3, 11),
+        (4, 12), (5, 12),
         (6, 9), (6, 10),
     }
 
-    blue_rim = {(0, 3), (0, 7), (4, 0), (5, 0), (6, 1), (6, 3)}
-    pink_rim = {(0, 10), (0, 14), (3, 12), (6, 8), (6, 11)}
+    blue_rim = {(0, 3), (6, 1), (6, 3)}
+    pink_rim = {(1, 13), (6, 8), (6, 11)}
 
-    blue_dither = {(1, 4), (2, 4), (3, 3), (4, 3), (5, 2)}
-    pink_dither = {(1, 11), (2, 11), (3, 13), (4, 11), (5, 10)}
-
-    circles = []
     step_x = 4.8
     step_y = 4.4
+    grid_w = 15 * step_x
+    grid_h = 7 * step_y
+
+    elements = [
+        f'<rect x="{origin_x}" y="{origin_y - 2.2:.1f}" width="{grid_w:.1f}" height="{grid_h:.1f}" fill="url(#matrix-grid-{theme_name})"/>'
+    ]
+
     for r in range(7):
         for c in range(15):
             cx = origin_x + c * step_x + 2.4
             cy = origin_y + r * step_y
             pos = (r, c)
 
-            circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["matrix_off"]}"/>')
-
-            if pos in blue_dither:
-                for dx, dy in [(-0.8, -0.8), (0.8, -0.8), (-0.8, 0.8), (0.8, 0.8)]:
-                    circles.append(
-                        f'<circle cx="{cx + dx:.1f}" cy="{cy + dy:.1f}" r="0.55" fill="{t["matrix_blue"]}" fill-opacity="0.55"/>'
-                    )
-            elif pos in pink_dither:
-                for dx, dy in [(-0.8, -0.8), (0.8, -0.8), (-0.8, 0.8), (0.8, 0.8)]:
-                    circles.append(
-                        f'<circle cx="{cx + dx:.1f}" cy="{cy + dy:.1f}" r="0.55" fill="{t["matrix_pink"]}" fill-opacity="0.55"/>'
-                    )
-
             if pos in core_dots:
-                circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["text_primary"]}"/>')
+                elements.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["text_primary"]}"/>')
             elif pos in blue_rim:
-                circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["matrix_blue"]}"/>')
+                elements.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["matrix_blue"]}"/>')
             elif pos in pink_rim:
-                circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["matrix_pink"]}"/>')
+                elements.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["matrix_pink"]}"/>')
 
-    return "\n    ".join(circles)
+    return "".join(elements)
 
 
 def get_disc_data_uri() -> str:
-    if DISC_IMAGE_PATH.exists():
-        encoded = base64.b64encode(DISC_IMAGE_PATH.read_bytes()).decode("ascii")
-        return f"data:image/png;base64,{encoded}"
-    return ""
+    if not DISC_IMAGE_PATH.exists():
+        return ""
+
+    raw_bytes = DISC_IMAGE_PATH.read_bytes()
+    if Image is not None:
+        with Image.open(io.BytesIO(raw_bytes)) as img:
+            img = img.convert("RGBA")
+            if img.width > 796 or img.height > 796:
+                img.thumbnail((796, 796), Image.Resampling.LANCZOS)
+            buf = io.BytesIO()
+            img.save(buf, format="PNG", optimize=True)
+            compressed = buf.getvalue()
+            if len(compressed) < len(raw_bytes):
+                raw_bytes = compressed
+
+    encoded = base64.b64encode(raw_bytes).decode("ascii")
+    return f"data:image/png;base64,{encoded}"
 
 
 def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> str:
@@ -329,7 +339,7 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
         else f'<text x="744" y="274" class="mono" fill="{t["text_muted"]}" font-size="13" text-anchor="middle">[ PLACE disc.png IN ROOT ]</text>'
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="985" height="530" viewBox="0 0 985 530" fill="none">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="985" height="530" viewBox="0 0 985 530" fill="none">
   <defs>
     <style>
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace; }}
@@ -341,101 +351,77 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
     <pattern id="live-hatch-{theme_name}" width="7" height="7" patternTransform="rotate(35 0 0)" patternUnits="userSpaceOnUse">
       <line x1="0" y1="0" x2="0" y2="7" stroke="{t["accent_orange"]}" stroke-width="2.2"/>
     </pattern>
+    <pattern id="matrix-grid-{theme_name}" x="880" y="17.8" width="4.8" height="4.4" patternUnits="userSpaceOnUse">
+      <circle cx="2.4" cy="2.2" r="1.65" fill="{t["matrix_off"]}"/>
+    </pattern>
   </defs>
-
   <rect width="985" height="530" fill="{t["canvas_bg"]}"/>
-
   <rect x="16" y="11" width="953" height="44" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   {corner_brackets(16, 11, 953, 44, t["bracket_color"], 7)}
-  <text x="30" y="38" class="mono" font-size="15.5" font-weight="700">
-    <tspan fill="{t["accent_orange"]}">{esc(NODE_PREFIX)} </tspan><tspan fill="{t["text_primary"]}">{esc(NODE_TITLE)}</tspan>
-  </text>
-  {build_js_dot_matrix(t, 880, 20)}
-
+  <text x="30" y="38" class="mono" font-size="15.5" font-weight="700"><tspan fill="{t["accent_orange"]}">{esc(NODE_PREFIX)} </tspan><tspan fill="{t["text_primary"]}">{esc(NODE_TITLE)}</tspan></text>
+  {build_js_dot_matrix(t, theme_name, 880, 20)}
   <rect x="16" y="64" width="492" height="56" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   {corner_brackets(16, 64, 492, 56, t["bracket_color"], 7)}
   <line x1="258" y1="64" x2="258" y2="120" stroke="{t["hairline_color"]}" stroke-width="1"/>
   <line x1="16" y1="92" x2="508" y2="92" stroke="{t["hairline_color"]}" stroke-width="1"/>
-
   <text x="30" y="82" class="mono"><tspan class="label">OS // </tspan><tspan class="val">{esc(SYS_OS)}</tspan></text>
   <text x="270" y="82" class="mono"><tspan class="label">DISCIPLINE // </tspan><tspan class="val">{esc(SYS_DISCIPLINE)}</tspan></text>
   <text x="30" y="110" class="mono"><tspan class="label">KERNEL // </tspan><tspan class="val">{esc(SYS_KERNEL)}</tspan></text>
   <text x="270" y="110" class="mono"><tspan class="label">IDE // </tspan><tspan class="val">{esc(SYS_IDE)}</tspan></text>
-
   <rect x="16" y="129" width="492" height="199" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   <rect x="16.5" y="129.5" width="491" height="27.5" fill="{t["header_band_bg"]}"/>
   {corner_brackets(16, 129, 492, 199, t["bracket_color"], 7)}
   <text x="30" y="148" class="mono sec-title">// DOSSIER</text>
   <line x1="16" y1="157" x2="508" y2="157" stroke="{t["hairline_color"]}" stroke-width="1"/>
-
   <text x="30" y="176" class="mono label">LANGUAGES</text>
   <text x="150" y="176" class="mono val"><tspan fill="{t["heading_pink"]}" font-weight="700">&gt; </tspan><tspan fill="{t["text_muted"]}" font-size="12">PROG   </tspan><tspan>{esc(prog_str)}</tspan></text>
   <text x="150" y="195" class="mono val"><tspan fill="{t["heading_pink"]}" font-weight="700">&gt; </tspan><tspan fill="{t["text_muted"]}" font-size="12">MARKUP </tspan><tspan>{esc(markup_str)}</tspan></text>
   <line x1="16" y1="205" x2="508" y2="205" stroke="{t["hairline_color"]}" stroke-width="1"/>
-
   <text x="30" y="225" class="mono label">SPOKEN</text>
   <text x="150" y="225" class="mono val">{esc(spoken_str)}</text>
   <line x1="16" y1="236" x2="508" y2="236" stroke="{t["hairline_color"]}" stroke-width="1"/>
-
   <text x="30" y="256" class="mono label">UPTIME</text>
   <text x="150" y="256" class="mono val">{esc(uptime_str)}</text>
   <line x1="16" y1="267" x2="508" y2="267" stroke="{t["hairline_color"]}" stroke-width="1"/>
-
   <text x="30" y="287" class="mono label">FOCUS</text>
   <text x="150" y="287" class="mono val">{esc(focus_str)}</text>
   <line x1="16" y1="298" x2="508" y2="298" stroke="{t["hairline_color"]}" stroke-width="1"/>
-
   <text x="30" y="318" class="mono label">PERSONAL</text>
   <text x="150" y="318" class="mono val">{esc(personal_str)}</text>
-
   <rect x="16" y="337" width="492" height="139" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   <rect x="16.5" y="337.5" width="491" height="27.5" fill="{t["header_band_bg"]}"/>
   {corner_brackets(16, 337, 492, 139, t["bracket_color"], 7)}
   <text x="30" y="356" class="mono sec-title">// TELEMETRY</text>
   <line x1="16" y1="365" x2="508" y2="365" stroke="{t["hairline_color"]}" stroke-width="1"/>
-
   <line x1="258" y1="365" x2="258" y2="449" stroke="{t["hairline_color"]}" stroke-width="1"/>
   <line x1="16" y1="407" x2="508" y2="407" stroke="{t["hairline_color"]}" stroke-width="1"/>
-
   <text x="30" y="382" class="mono label">COMMITS</text>
   <text x="30" y="401" class="mono stat-num">{esc(stats["commits"])}</text>
-
   <text x="272" y="382" class="mono label">REPOS</text>
   <text x="272" y="401" class="mono stat-num">{esc(stats["repos"])}</text>
-
   <text x="30" y="424" class="mono label">CONTRIB</text>
   <text x="30" y="443" class="mono stat-num">{esc(stats["contrib"])}</text>
-
   <text x="272" y="424" class="mono label">LINES OF CODE</text>
-  <text x="272" y="443" class="mono">
-    <tspan class="stat-num" font-size="18.5">{esc(stats["loc_net"])} </tspan>
-    <tspan fill="{t["loc_add"]}" font-size="11.5">({esc(stats["loc_add"])}</tspan>
-    <tspan fill="{t["text_muted"]}" font-size="11.5"> / </tspan>
-    <tspan fill="{t["heading_pink"]}" font-size="11.5">{esc(stats["loc_del"])})</tspan>
-  </text>
-
+  <text x="272" y="443" class="mono"><tspan class="stat-num" font-size="18.5">{esc(stats["loc_net"])} </tspan><tspan fill="{t["loc_add"]}" font-size="11.5">({esc(stats["loc_add"])}</tspan><tspan fill="{t["text_muted"]}" font-size="11.5"> / </tspan><tspan fill="{t["heading_pink"]}" font-size="11.5">{esc(stats["loc_del"])})</tspan></text>
   <line x1="16" y1="449" x2="508" y2="449" stroke="{t["hairline_color"]}" stroke-width="1"/>
   <rect x="30" y="457" width="426" height="10" fill="{t["canvas_bg"]}" stroke="{t["accent_orange"]}" stroke-width="0.9"/>
   <rect x="32" y="459" width="352" height="6" fill="url(#live-hatch-{theme_name})"/>
   <text x="494" y="466" class="mono" fill="{t["accent_orange"]}" font-size="11" font-weight="700" text-anchor="end">LIVE</text>
-
   <rect x="520" y="64" width="449" height="412" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   {corner_brackets(520, 64, 449, 412, t["bracket_color"], 9)}
   {disc_layer}
-
   <rect x="16" y="485" width="953" height="34" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   <rect x="16.5" y="485.5" width="107.5" height="33" fill="{t["header_band_bg"]}"/>
   {corner_brackets(16, 485, 953, 34, t["bracket_color"], 7)}
   <line x1="124" y1="485" x2="124" y2="519" stroke="{t["hairline_color"]}" stroke-width="1"/>
   <line x1="478" y1="485" x2="478" y2="519" stroke="{t["hairline_color"]}" stroke-width="1"/>
   <line x1="726" y1="485" x2="726" y2="519" stroke="{t["hairline_color"]}" stroke-width="1"/>
-
   <text x="30" y="506" class="mono sec-title">// COMMS</text>
   <text x="140" y="506" class="mono"><tspan class="label">MAIL // </tspan><tspan class="val">{esc(COMMS_EMAIL)}</tspan></text>
   <text x="494" y="506" class="mono"><tspan class="label">GITHUB // </tspan><tspan class="val">{esc(COMMS_GITHUB)}</tspan></text>
   <text x="742" y="506" class="mono"><tspan class="label">LINKEDIN // </tspan><tspan class="val">{esc(COMMS_LINKEDIN)}</tspan></text>
-</svg>
-"""
+</svg>"""
+    return re.sub(r">\s+<", "><", svg.strip())
 
 
 def write_if_changed(path: Path, content: str) -> bool:
