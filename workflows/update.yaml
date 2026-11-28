@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Pillow
-        run: python -m pip install --quiet pillow
+        run: python -m pip install pillow
 
       - name: Generate dark_mode.svg and light_mode.svg
         env:
