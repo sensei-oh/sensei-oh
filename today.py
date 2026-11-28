@@ -262,15 +262,17 @@ def corner_brackets(x: int, y: int, w: int, h: int, color: str, size: int = 8) -
 
 
 def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str:
-    
+   
     core_dots = {
+        
         (0, 4), (0, 5), (0, 6),
-        (1, 5), (1, 6),
-        (2, 5), (2, 6),
-        (3, 5), (3, 6),
-        (4, 2), (4, 5), (4, 6),
-        (5, 2), (5, 5), (5, 6),
+        (1, 5),
+        (2, 5),
+        (3, 5),
+        (4, 2), (4, 5),
+        (5, 2), (5, 5),
         (6, 3), (6, 4),
+    
         (0, 10), (0, 11), (0, 12),
         (1, 8), (1, 9),
         (2, 8), (2, 9),
@@ -279,7 +281,8 @@ def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str
         (5, 12), (5, 13),
         (6, 9), (6, 10), (6, 11),
     }
-   
+
+
     blue_rim = {(0, 3), (4, 1), (5, 1), (6, 2), (6, 5)}
     pink_rim = {(0, 9), (0, 13), (3, 12), (6, 8), (6, 12)}
 
@@ -299,7 +302,7 @@ def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str
             
             circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["matrix_off"]}"/>')
 
-           
+            
             if pos in blue_dither:
                 for dx, dy in [(-0.8, -0.8), (0.8, -0.8), (-0.8, 0.8), (0.8, 0.8)]:
                     circles.append(
@@ -311,7 +314,7 @@ def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str
                         f'<circle cx="{cx + dx:.1f}" cy="{cy + dy:.1f}" r="0.55" fill="{t["matrix_pink"]}" fill-opacity="0.55"/>'
                     )
 
-            
+           
             if pos in core_dots:
                 circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["text_primary"]}"/>')
             elif pos in blue_rim:
