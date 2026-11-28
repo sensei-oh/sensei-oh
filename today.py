@@ -322,7 +322,7 @@ def get_disc_data_uri() -> str:
         if img.width > 796 or img.height > 796:
             img.thumbnail((796, 796), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
-        img.save(buf, format="WEBP", quality=90, method=6)
+        img.save(buf, format="WEBP", lossless=True, method=6)
         compressed = buf.getvalue()
 
     encoded = base64.b64encode(compressed).decode("ascii")
