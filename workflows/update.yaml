@@ -1,4 +1,4 @@
-name: Update HUD Profile
+name: Update Profile HUD
 
 on:
   schedule:
@@ -34,7 +34,9 @@ jobs:
       - name: Generate dark_mode.svg and light_mode.svg
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
-        run: python today.py
+        run: |
+          mkdir -p cache
+          python today.py
 
       - name: Commit updated SVGs and cache
         run: |
