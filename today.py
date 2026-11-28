@@ -267,7 +267,7 @@ def corner_brackets(x: int, y: int, w: int, h: int, color: str, size: int = 8) -
     )
 
 
-def build_js_dot_matrix(t: dict, theme_name: str, origin_x: int = 795, origin_y: int = 23) -> str:
+def build_js_dot_matrix(t: dict, theme_name: str, origin_x: int = 845, origin_y: int = 21) -> str:
     core_dots = {
         (0, 4), (0, 5),
         (1, 5), (2, 5),
@@ -284,27 +284,27 @@ def build_js_dot_matrix(t: dict, theme_name: str, origin_x: int = 795, origin_y:
     blue_rim = {(0, 3), (6, 1), (6, 3)}
     pink_rim = {(0, 12), (1, 13), (5, 8), (6, 11)}
 
-    step_x = 5.0
-    step_y = 4.6
+    step_x = 4.9
+    step_y = 4.5
     grid_w = 15 * step_x
     grid_h = 7 * step_y
 
     elements = [
-        f'<rect x="{origin_x}" y="{origin_y - 2.3:.1f}" width="{grid_w:.1f}" height="{grid_h:.1f}" fill="url(#matrix-grid-{theme_name})"/>'
+        f'<rect x="{origin_x}" y="{origin_y - 2.25:.2f}" width="{grid_w:.1f}" height="{grid_h:.1f}" fill="url(#matrix-grid-{theme_name})"/>'
     ]
 
     for r in range(7):
         for c in range(15):
-            cx = origin_x + c * step_x + 2.5
+            cx = origin_x + c * step_x + 2.45
             cy = origin_y + r * step_y
             pos = (r, c)
 
             if pos in core_dots:
-                elements.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.75" fill="{t["text_primary"]}"/>')
+                elements.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.7" fill="{t["text_primary"]}"/>')
             elif pos in blue_rim:
-                elements.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.75" fill="{t["matrix_blue"]}"/>')
+                elements.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.7" fill="{t["matrix_blue"]}"/>')
             elif pos in pink_rim:
-                elements.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.75" fill="{t["matrix_pink"]}"/>')
+                elements.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.7" fill="{t["matrix_pink"]}"/>')
 
     return "".join(elements)
 
@@ -316,8 +316,8 @@ def get_disc_data_uri() -> str:
     raw_bytes = DISC_IMAGE_PATH.read_bytes()
     with Image.open(io.BytesIO(raw_bytes)) as img:
         img = img.convert("RGBA")
-        if img.width > 900 or img.height > 900:
-            img.thumbnail((900, 900), Image.Resampling.LANCZOS)
+        if img.width > 820 or img.height > 820:
+            img.thumbnail((820, 820), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
         img.save(buf, format="WEBP", lossless=True, method=6)
         compressed = buf.getvalue()
@@ -335,92 +335,92 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
     personal_str = " · ".join(PERSONAL_TAGS)
 
     disc_layer = (
-        f'<image href="{disc_uri}" x="466" y="84" width="400" height="450" preserveAspectRatio="xMidYMid meet"/>'
+        f'<image href="{disc_uri}" x="518" y="75" width="404" height="410" preserveAspectRatio="xMidYMid meet"/>'
         if disc_uri
-        else f'<text x="666" y="314" class="mono" fill="{t["text_muted"]}" font-size="14" text-anchor="middle">[ PLACE disc.png IN ROOT ]</text>'
+        else f'<text x="720" y="284" class="mono" fill="{t["text_muted"]}" font-size="13.5" text-anchor="middle">[ PLACE disc.png IN ROOT ]</text>'
     )
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="610" viewBox="0 0 900 610" fill="none">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="950" height="550" viewBox="0 0 950 550" fill="none">
   <defs>
     <style>
       .mono {{ font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace; }}
       .label {{ font-size: 11.5px; font-weight: 600; fill: {t["text_muted"]}; letter-spacing: 1.2px; }}
-      .val {{ font-size: 14.5px; font-weight: 500; fill: {t["text_primary"]}; }}
-      .sec-title {{ font-size: 12.5px; font-weight: 700; fill: {t["heading_pink"]}; letter-spacing: 1.5px; }}
-      .stat-num {{ font-size: 22px; font-weight: 700; fill: {t["metric_blue"]}; }}
+      .val {{ font-size: 14px; font-weight: 500; fill: {t["text_primary"]}; }}
+      .sec-title {{ font-size: 12px; font-weight: 700; fill: {t["heading_pink"]}; letter-spacing: 1.5px; }}
+      .stat-num {{ font-size: 21px; font-weight: 700; fill: {t["metric_blue"]}; }}
     </style>
     <pattern id="live-hatch-{theme_name}" width="7" height="7" patternTransform="rotate(35 0 0)" patternUnits="userSpaceOnUse">
       <line x1="0" y1="0" x2="0" y2="7" stroke="{t["accent_orange"]}" stroke-width="2.2"/>
     </pattern>
-    <pattern id="matrix-grid-{theme_name}" x="795" y="20.7" width="5.0" height="4.6" patternUnits="userSpaceOnUse">
-      <circle cx="2.5" cy="2.3" r="1.75" fill="{t["matrix_off"]}"/>
+    <pattern id="matrix-grid-{theme_name}" x="845" y="18.75" width="4.9" height="4.5" patternUnits="userSpaceOnUse">
+      <circle cx="2.45" cy="2.25" r="1.7" fill="{t["matrix_off"]}"/>
     </pattern>
   </defs>
-  <rect width="900" height="610" fill="{t["canvas_bg"]}"/>
-  <rect x="16" y="12" width="868" height="50" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
-  {corner_brackets(16, 12, 868, 50, t["bracket_color"], 8)}
-  <text x="30" y="43" class="mono" font-size="16.5" font-weight="700"><tspan fill="{t["accent_orange"]}">{esc(NODE_PREFIX)} </tspan><tspan fill="{t["text_primary"]}">{esc(NODE_TITLE)}</tspan></text>
-  {build_js_dot_matrix(t, theme_name, 795, 23)}
-  <rect x="16" y="72" width="422" height="66" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
-  {corner_brackets(16, 72, 422, 66, t["bracket_color"], 7)}
-  <line x1="218" y1="72" x2="218" y2="138" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <line x1="16" y1="105" x2="438" y2="105" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <text x="28" y="93" class="mono"><tspan class="label">OS // </tspan><tspan class="val">{esc(SYS_OS)}</tspan></text>
-  <text x="230" y="93" class="mono"><tspan class="label">DISCIPLINE // </tspan><tspan class="val">{esc(SYS_DISCIPLINE)}</tspan></text>
-  <text x="28" y="126" class="mono"><tspan class="label">KERNEL // </tspan><tspan class="val">{esc(SYS_KERNEL)}</tspan></text>
-  <text x="230" y="126" class="mono"><tspan class="label">IDE // </tspan><tspan class="val">{esc(SYS_IDE)}</tspan></text>
-  <rect x="16" y="148" width="422" height="232" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
-  <rect x="16.5" y="148.5" width="421" height="30" fill="{t["header_band_bg"]}"/>
-  {corner_brackets(16, 148, 422, 232, t["bracket_color"], 7)}
-  <text x="28" y="168" class="mono sec-title">// DOSSIER</text>
-  <line x1="16" y1="179" x2="438" y2="179" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <text x="28" y="201" class="mono label">LANGUAGES</text>
-  <text x="134" y="201" class="mono val"><tspan fill="{t["heading_pink"]}" font-weight="700">&gt; </tspan><tspan fill="{t["text_muted"]}" font-size="12.5">PROG   </tspan><tspan>{esc(prog_str)}</tspan></text>
-  <text x="134" y="223" class="mono val"><tspan fill="{t["heading_pink"]}" font-weight="700">&gt; </tspan><tspan fill="{t["text_muted"]}" font-size="12.5">MARKUP </tspan><tspan>{esc(markup_str)}</tspan></text>
-  <line x1="16" y1="235" x2="438" y2="235" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <text x="28" y="258" class="mono label">SPOKEN</text>
-  <text x="134" y="258" class="mono val">{esc(spoken_str)}</text>
-  <line x1="16" y1="271" x2="438" y2="271" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <text x="28" y="294" class="mono label">UPTIME</text>
-  <text x="134" y="294" class="mono val">{esc(uptime_str)}</text>
-  <line x1="16" y1="307" x2="438" y2="307" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <text x="28" y="330" class="mono label">FOCUS</text>
-  <text x="134" y="330" class="mono val">{esc(focus_str)}</text>
-  <line x1="16" y1="343" x2="438" y2="343" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <text x="28" y="366" class="mono label">PERSONAL</text>
-  <text x="134" y="366" class="mono val">{esc(personal_str)}</text>
-  <rect x="16" y="390" width="422" height="158" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
-  <rect x="16.5" y="390.5" width="421" height="30" fill="{t["header_band_bg"]}"/>
-  {corner_brackets(16, 390, 422, 158, t["bracket_color"], 7)}
-  <text x="28" y="410" class="mono sec-title">// TELEMETRY</text>
-  <line x1="16" y1="421" x2="438" y2="421" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <line x1="218" y1="421" x2="218" y2="517" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <line x1="16" y1="469" x2="438" y2="469" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <text x="28" y="439" class="mono label">COMMITS</text>
-  <text x="28" y="461" class="mono stat-num">{esc(stats["commits"])}</text>
-  <text x="230" y="439" class="mono label">REPOS</text>
-  <text x="230" y="461" class="mono stat-num">{esc(stats["repos"])}</text>
-  <text x="28" y="487" class="mono label">CONTRIB</text>
-  <text x="28" y="509" class="mono stat-num">{esc(stats["contrib"])}</text>
-  <text x="230" y="487" class="mono label">LINES OF CODE</text>
-  <text x="230" y="509" class="mono"><tspan class="stat-num" font-size="19.5">{esc(stats["loc_net"])} </tspan><tspan fill="{t["loc_add"]}" font-size="12">({esc(stats["loc_add"])}</tspan><tspan fill="{t["text_muted"]}" font-size="12"> / </tspan><tspan fill="{t["heading_pink"]}" font-size="12">{esc(stats["loc_del"])})</tspan></text>
-  <line x1="16" y1="517" x2="438" y2="517" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <rect x="28" y="527" width="358" height="11" fill="{t["canvas_bg"]}" stroke="{t["accent_orange"]}" stroke-width="0.9"/>
-  <rect x="30" y="529" width="296" height="7" fill="url(#live-hatch-{theme_name})"/>
-  <text x="424" y="536.5" class="mono" fill="{t["accent_orange"]}" font-size="11.5" font-weight="700" text-anchor="end">LIVE</text>
-  <rect x="448" y="72" width="436" height="476" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
-  {corner_brackets(448, 72, 436, 476, t["bracket_color"], 9)}
+  <rect width="950" height="550" fill="{t["canvas_bg"]}"/>
+  <rect x="16" y="12" width="918" height="46" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
+  {corner_brackets(16, 12, 918, 46, t["bracket_color"], 7)}
+  <text x="30" y="40" class="mono" font-size="16" font-weight="700"><tspan fill="{t["accent_orange"]}">{esc(NODE_PREFIX)} </tspan><tspan fill="{t["text_primary"]}">{esc(NODE_TITLE)}</tspan></text>
+  {build_js_dot_matrix(t, theme_name, 845, 21)}
+  <rect x="16" y="67" width="480" height="58" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
+  {corner_brackets(16, 67, 480, 58, t["bracket_color"], 7)}
+  <line x1="234" y1="67" x2="234" y2="125" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <line x1="16" y1="96" x2="496" y2="96" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <text x="28" y="86" class="mono"><tspan class="label">OS // </tspan><tspan class="val">{esc(SYS_OS)}</tspan></text>
+  <text x="246" y="86" class="mono"><tspan class="label">DISCIPLINE // </tspan><tspan class="val">{esc(SYS_DISCIPLINE)}</tspan></text>
+  <text x="28" y="115" class="mono"><tspan class="label">KERNEL // </tspan><tspan class="val">{esc(SYS_KERNEL)}</tspan></text>
+  <text x="246" y="115" class="mono"><tspan class="label">IDE // </tspan><tspan class="val">{esc(SYS_IDE)}</tspan></text>
+  <rect x="16" y="134" width="480" height="206" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
+  <rect x="16.5" y="134.5" width="479" height="28" fill="{t["header_band_bg"]}"/>
+  {corner_brackets(16, 134, 480, 206, t["bracket_color"], 7)}
+  <text x="28" y="153" class="mono sec-title">// DOSSIER</text>
+  <line x1="16" y1="163" x2="496" y2="163" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <text x="28" y="183" class="mono label">LANGUAGES</text>
+  <text x="142" y="183" class="mono val"><tspan fill="{t["heading_pink"]}" font-weight="700">&gt; </tspan><tspan fill="{t["text_muted"]}" font-size="12">PROG   </tspan><tspan>{esc(prog_str)}</tspan></text>
+  <text x="142" y="203" class="mono val"><tspan fill="{t["heading_pink"]}" font-weight="700">&gt; </tspan><tspan fill="{t["text_muted"]}" font-size="12">MARKUP </tspan><tspan>{esc(markup_str)}</tspan></text>
+  <line x1="16" y1="213" x2="496" y2="213" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <text x="28" y="233" class="mono label">SPOKEN</text>
+  <text x="142" y="233" class="mono val">{esc(spoken_str)}</text>
+  <line x1="16" y1="244" x2="496" y2="244" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <text x="28" y="264" class="mono label">UPTIME</text>
+  <text x="142" y="264" class="mono val">{esc(uptime_str)}</text>
+  <line x1="16" y1="275" x2="496" y2="275" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <text x="28" y="295" class="mono label">FOCUS</text>
+  <text x="142" y="295" class="mono val">{esc(focus_str)}</text>
+  <line x1="16" y1="306" x2="496" y2="306" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <text x="28" y="326" class="mono label">PERSONAL</text>
+  <text x="142" y="326" class="mono val">{esc(personal_str)}</text>
+  <rect x="16" y="349" width="480" height="144" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
+  <rect x="16.5" y="349.5" width="479" height="28" fill="{t["header_band_bg"]}"/>
+  {corner_brackets(16, 349, 480, 144, t["bracket_color"], 7)}
+  <text x="28" y="368" class="mono sec-title">// TELEMETRY</text>
+  <line x1="16" y1="378" x2="496" y2="378" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <line x1="234" y1="378" x2="234" y2="464" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <line x1="16" y1="421" x2="496" y2="421" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <text x="28" y="395" class="mono label">COMMITS</text>
+  <text x="28" y="415" class="mono stat-num">{esc(stats["commits"])}</text>
+  <text x="246" y="395" class="mono label">REPOS</text>
+  <text x="246" y="415" class="mono stat-num">{esc(stats["repos"])}</text>
+  <text x="28" y="438" class="mono label">CONTRIB</text>
+  <text x="28" y="458" class="mono stat-num">{esc(stats["contrib"])}</text>
+  <text x="246" y="438" class="mono label">LINES OF CODE</text>
+  <text x="246" y="458" class="mono"><tspan class="stat-num" font-size="19">{esc(stats["loc_net"])} </tspan><tspan fill="{t["loc_add"]}" font-size="11.5">({esc(stats["loc_add"])}</tspan><tspan fill="{t["text_muted"]}" font-size="11.5"> / </tspan><tspan fill="{t["heading_pink"]}" font-size="11.5">{esc(stats["loc_del"])})</tspan></text>
+  <line x1="16" y1="464" x2="496" y2="464" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <rect x="28" y="473" width="414" height="10" fill="{t["canvas_bg"]}" stroke="{t["accent_orange"]}" stroke-width="0.9"/>
+  <rect x="30" y="475" width="342" height="6" fill="url(#live-hatch-{theme_name})"/>
+  <text x="482" y="482" class="mono" fill="{t["accent_orange"]}" font-size="11" font-weight="700" text-anchor="end">LIVE</text>
+  <rect x="506" y="67" width="428" height="426" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
+  {corner_brackets(506, 67, 428, 426, t["bracket_color"], 9)}
   {disc_layer}
-  <rect x="16" y="558" width="868" height="40" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
-  <rect x="16.5" y="558.5" width="105.5" height="39" fill="{t["header_band_bg"]}"/>
-  {corner_brackets(16, 558, 868, 40, t["bracket_color"], 7)}
-  <line x1="122" y1="558" x2="122" y2="598" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <line x1="454" y1="558" x2="454" y2="598" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <line x1="674" y1="558" x2="674" y2="598" stroke="{t["hairline_color"]}" stroke-width="1"/>
-  <text x="28" y="582" class="mono sec-title">// COMMS</text>
-  <text x="136" y="582" class="mono"><tspan class="label">MAIL // </tspan><tspan class="val">{esc(COMMS_EMAIL)}</tspan></text>
-  <text x="468" y="582" class="mono"><tspan class="label">GITHUB // </tspan><tspan class="val">{esc(COMMS_GITHUB)}</tspan></text>
-  <text x="688" y="582" class="mono"><tspan class="label">LINKEDIN // </tspan><tspan class="val">{esc(COMMS_LINKEDIN)}</tspan></text>
+  <rect x="16" y="502" width="918" height="36" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
+  <rect x="16.5" y="502.5" width="106.5" height="35" fill="{t["header_band_bg"]}"/>
+  {corner_brackets(16, 502, 918, 36, t["bracket_color"], 7)}
+  <line x1="123" y1="502" x2="123" y2="538" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <line x1="472" y1="502" x2="472" y2="538" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <line x1="704" y1="502" x2="704" y2="538" stroke="{t["hairline_color"]}" stroke-width="1"/>
+  <text x="28" y="524" class="mono sec-title">// COMMS</text>
+  <text x="137" y="524" class="mono"><tspan class="label">MAIL // </tspan><tspan class="val">{esc(COMMS_EMAIL)}</tspan></text>
+  <text x="486" y="524" class="mono"><tspan class="label">GITHUB // </tspan><tspan class="val">{esc(COMMS_GITHUB)}</tspan></text>
+  <text x="718" y="524" class="mono"><tspan class="label">LINKEDIN // </tspan><tspan class="val">{esc(COMMS_LINKEDIN)}</tspan></text>
 </svg>"""
     return re.sub(r">\s+<", "><", svg.strip())
 
