@@ -12,11 +12,11 @@ from pathlib import Path
 # PROFILE CONFIGURATION BLOCK (EDIT YOUR INFO HERE)
 # ==============================================================================
 
-# 1. Identity & Uptime
+# 1. //DOSSIER
 GITHUB_USERNAME = "sensei-oh"
 NODE_PREFIX = "01 //"
 NODE_TITLE = "Node: Janit Sarvaiya"
-BIRTH_DATE = datetime.date(2008, 9, 12)
+BIRTH_DATE = datetime.date(2008, 9, 12)  # YYYY, M, D -> live UPTIME
 
 # 2. System Ribbon (2x2 Grid)
 SYS_OS = "Windows 11"
@@ -24,11 +24,11 @@ SYS_DISCIPLINE = "CSE | AI & DS"
 SYS_KERNEL = "Student"
 SYS_IDE = "VS Code"
 
-# 3. Dossier Lists (Add or remove items freely; lists auto-join with ' · ')
+# 3. //DOSSIER Lists (Add or remove items freely; lists auto-join with ' · ')
 PROG_LANGUAGES = ["JS"]
 MARKUP_LANGUAGES = ["HTML", "CSS"]
 SPOKEN_LANGUAGES = ["English", "Hindi", "Marathi"]
-FOCUS_TAGS = ["Web Dev", "Creative Dev"]
+FOCUS_TAGS = ["Web Dev", "Creative Dev"]  # Add future tags here
 PERSONAL_TAGS = ["Music", "Film", "Midnight Mode"]
 
 # 4. Comms Footer
@@ -36,49 +36,51 @@ COMMS_EMAIL = "janit.sarvaiya1208@gmail.com"
 COMMS_GITHUB = "sensei-oh"
 COMMS_LINKEDIN = "janit-x"
 
-# 5. Root File Paths (zeofr/zeofr structure)
+# 5. Root File Paths
 DISC_IMAGE_PATH = Path("disc.png")
 DARK_SVG_PATH = Path("dark_mode.svg")
 LIGHT_SVG_PATH = Path("light_mode.svg")
 CACHE_DIR = Path("cache")
 
-# 6. Theme Palettes (Dark = Neutral Charcoal-Black | Light = Inverted Crisp Slate)
+# 6. Theme Palettes 
 THEMES = {
     "dark": {
-        "canvas_bg": "#000000",
-        "panel_bg": "#0c0c0c",
-        "header_band_bg": "#181818",
-        "border_color": "#25364d",
-        "hairline_color": "#242424",
-        "bracket_color": "#7aa2f7",
-        "heading_pink": "#cf7f96",
-        "metric_blue": "#7aa2f7",
-        "accent_orange": "#d0952f",
-        "loc_add": "#4ade80",
-        "matrix_blue": "#5882b8",
-        "matrix_pink": "#cf7f96",
-        "matrix_off": "#1c1c1c",
-        "text_primary": "#e6e8ec",
-        "text_muted": "#737373",
+        "canvas_bg": "#000000",       
+        "panel_bg": "#0c0c0c",        
+        "header_band_bg": "#181818",  
+        "border_color": "#25364d",    
+        "hairline_color": "#242424",  
+        "bracket_color": "#7aa2f7",   
+        "heading_pink": "#cf7f96",    
+        "metric_blue": "#7aa2f7",     
+        "accent_orange": "#d0952f",   
+        "loc_add": "#4ade80",         
+        "matrix_blue": "#5882b8",     
+        "matrix_pink": "#cf7f96",     
+        "matrix_off": "#1c1c1c",      
+        "text_primary": "#e6e8ec",    
+        "text_muted": "#737373",      
     },
     "light": {
-        "canvas_bg": "#f6f8fa",
-        "panel_bg": "#ffffff",
-        "header_band_bg": "#eef1f5",
-        "border_color": "#d0d7de",
-        "hairline_color": "#e5e9f0",
-        "bracket_color": "#4a72a8",
-        "heading_pink": "#b85d78",
-        "metric_blue": "#3a6fb0",
-        "accent_orange": "#b87b1e",
-        "loc_add": "#1a7f37",
-        "matrix_blue": "#4a72a8",
-        "matrix_pink": "#b85d78",
-        "matrix_off": "#e5e9f0",
-        "text_primary": "#1f2328",
-        "text_muted": "#656d76",
+        "canvas_bg": "#f6f8fa",       
+        "panel_bg": "#ffffff",        
+        "header_band_bg": "#eef1f5",  
+        "border_color": "#d0d7de",    
+        "hairline_color": "#e5e9f0",  
+        "bracket_color": "#4a72a8",   
+        "heading_pink": "#b85d78",    
+        "metric_blue": "#3a6fb0",     
+        "accent_orange": "#b87b1e",   
+        "loc_add": "#1a7f37",         
+        "matrix_blue": "#4a72a8",     
+        "matrix_pink": "#b85d78",     
+        "matrix_off": "#e5e9f0",      
+        "text_primary": "#1f2328",    
+        "text_muted": "#656d76",      
     },
 }
+
+# ==============================================================================
 
 TOKEN = os.environ.get("ACCESS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 
@@ -245,6 +247,10 @@ def fetch_github_stats() -> dict:
         "loc_del": f"-{deletions:,}",
     }
 
+
+
+# ==============================================================================
+
 def corner_brackets(x: int, y: int, w: int, h: int, color: str, size: int = 8) -> str:
     x2, y2 = x + w, y + h
     return (
@@ -256,6 +262,7 @@ def corner_brackets(x: int, y: int, w: int, h: int, color: str, size: int = 8) -
 
 
 def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str:
+    
     core_dots = {
         (0, 4), (0, 5), (0, 6),
         (1, 5), (1, 6),
@@ -272,7 +279,7 @@ def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str
         (5, 12), (5, 13),
         (6, 9), (6, 10), (6, 11),
     }
-    
+   
     blue_rim = {(0, 3), (4, 1), (5, 1), (6, 2), (6, 5)}
     pink_rim = {(0, 9), (0, 13), (3, 12), (6, 8), (6, 12)}
 
@@ -289,9 +296,10 @@ def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str
             cy = origin_y + r * step_y
             pos = (r, c)
 
-
+            
             circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["matrix_off"]}"/>')
 
+           
             if pos in blue_dither:
                 for dx, dy in [(-0.8, -0.8), (0.8, -0.8), (-0.8, 0.8), (0.8, 0.8)]:
                     circles.append(
@@ -303,6 +311,7 @@ def build_js_dot_matrix(t: dict, origin_x: int = 880, origin_y: int = 20) -> str
                         f'<circle cx="{cx + dx:.1f}" cy="{cy + dy:.1f}" r="0.55" fill="{t["matrix_pink"]}" fill-opacity="0.55"/>'
                     )
 
+            
             if pos in core_dots:
                 circles.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.65" fill="{t["text_primary"]}"/>')
             elif pos in blue_rim:
@@ -348,8 +357,10 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
     </pattern>
   </defs>
 
+  <!-- Outer Canvas (zeofr/zeofr 985x530) -->
   <rect width="985" height="530" fill="{t["canvas_bg"]}"/>
 
+  <!-- ==================== 1. TOP STATUS HEADER ==================== -->
   <rect x="16" y="11" width="953" height="44" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   {corner_brackets(16, 11, 953, 44, t["bracket_color"], 7)}
   <text x="30" y="38" class="mono" font-size="15.5" font-weight="700">
@@ -357,6 +368,7 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
   </text>
   {build_js_dot_matrix(t, 880, 20)}
 
+  <!-- ==================== 2. LEFT COLUMN: SYSTEM 2x2 ==================== -->
   <rect x="16" y="64" width="492" height="56" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   {corner_brackets(16, 64, 492, 56, t["bracket_color"], 7)}
   <line x1="258" y1="64" x2="258" y2="120" stroke="{t["hairline_color"]}" stroke-width="1"/>
@@ -367,38 +379,46 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
   <text x="30" y="110" class="mono"><tspan class="label">KERNEL // </tspan><tspan class="val">{esc(SYS_KERNEL)}</tspan></text>
   <text x="270" y="110" class="mono"><tspan class="label">IDE // </tspan><tspan class="val">{esc(SYS_IDE)}</tspan></text>
 
+  <!-- ==================== 3. LEFT COLUMN: // DOSSIER ==================== -->
   <rect x="16" y="129" width="492" height="199" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   <rect x="16.5" y="129.5" width="491" height="27.5" fill="{t["header_band_bg"]}"/>
   {corner_brackets(16, 129, 492, 199, t["bracket_color"], 7)}
   <text x="30" y="148" class="mono sec-title">// DOSSIER</text>
   <line x1="16" y1="157" x2="508" y2="157" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
+  <!-- Row 1: LANGUAGES -->
   <text x="30" y="176" class="mono label">LANGUAGES</text>
   <text x="150" y="176" class="mono val"><tspan fill="{t["heading_pink"]}" font-weight="700">&gt; </tspan><tspan fill="{t["text_muted"]}" font-size="12">PROG   </tspan><tspan>{esc(prog_str)}</tspan></text>
   <text x="150" y="195" class="mono val"><tspan fill="{t["heading_pink"]}" font-weight="700">&gt; </tspan><tspan fill="{t["text_muted"]}" font-size="12">MARKUP </tspan><tspan>{esc(markup_str)}</tspan></text>
   <line x1="16" y1="205" x2="508" y2="205" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
+  <!-- Row 2: SPOKEN -->
   <text x="30" y="225" class="mono label">SPOKEN</text>
   <text x="150" y="225" class="mono val">{esc(spoken_str)}</text>
   <line x1="16" y1="236" x2="508" y2="236" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
+  <!-- Row 3: UPTIME -->
   <text x="30" y="256" class="mono label">UPTIME</text>
   <text x="150" y="256" class="mono val">{esc(uptime_str)}</text>
   <line x1="16" y1="267" x2="508" y2="267" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
+  <!-- Row 4: FOCUS -->
   <text x="30" y="287" class="mono label">FOCUS</text>
   <text x="150" y="287" class="mono val">{esc(focus_str)}</text>
   <line x1="16" y1="298" x2="508" y2="298" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
+  <!-- Row 5: PERSONAL -->
   <text x="30" y="318" class="mono label">PERSONAL</text>
   <text x="150" y="318" class="mono val">{esc(personal_str)}</text>
 
+  <!-- ==================== 4. LEFT COLUMN: // TELEMETRY ==================== -->
   <rect x="16" y="337" width="492" height="139" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   <rect x="16.5" y="337.5" width="491" height="27.5" fill="{t["header_band_bg"]}"/>
   {corner_brackets(16, 337, 492, 139, t["bracket_color"], 7)}
   <text x="30" y="356" class="mono sec-title">// TELEMETRY</text>
   <line x1="16" y1="365" x2="508" y2="365" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
+  <!-- 2x2 Telemetry Grid -->
   <line x1="258" y1="365" x2="258" y2="449" stroke="{t["hairline_color"]}" stroke-width="1"/>
   <line x1="16" y1="407" x2="508" y2="407" stroke="{t["hairline_color"]}" stroke-width="1"/>
 
@@ -419,15 +439,18 @@ def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> s
     <tspan fill="{t["heading_pink"]}" font-size="11.5">{esc(stats["loc_del"])})</tspan>
   </text>
 
+  <!-- Hatched LIVE Progress Bar -->
   <line x1="16" y1="449" x2="508" y2="449" stroke="{t["hairline_color"]}" stroke-width="1"/>
   <rect x="30" y="457" width="426" height="10" fill="{t["canvas_bg"]}" stroke="{t["accent_orange"]}" stroke-width="0.9"/>
   <rect x="32" y="459" width="352" height="6" fill="url(#live-hatch-{theme_name})"/>
   <text x="494" y="466" class="mono" fill="{t["accent_orange"]}" font-size="11" font-weight="700" text-anchor="end">LIVE</text>
 
+  <!-- ==================== 5. RIGHT COLUMN: 1:1 VINYL DISC STAGE ==================== -->
   <rect x="520" y="64" width="449" height="412" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   {corner_brackets(520, 64, 449, 412, t["bracket_color"], 9)}
   {disc_layer}
 
+  <!-- ==================== 6. BOTTOM FULL-WIDTH ROW: // COMMS ==================== -->
   <rect x="16" y="485" width="953" height="34" fill="{t["panel_bg"]}" stroke="{t["border_color"]}" stroke-width="1"/>
   <rect x="16.5" y="485.5" width="107.5" height="33" fill="{t["header_band_bg"]}"/>
   {corner_brackets(16, 485, 953, 34, t["bracket_color"], 7)}
