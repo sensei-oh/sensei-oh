@@ -11,12 +11,12 @@ import urllib.request
 from pathlib import Path
 
 try:
-    from PIL import Image
+    from PIL import Image  # type: ignore[import-not-found]
 except ImportError:
     Image = None
 
 # ==============================================================================
-# //PROFILE CONFIGURATION BLOCK (EDIT YOUR INFO HERE)
+# PROFILE CONFIGURATION BLOCK (EDIT YOUR INFO HERE)
 # ==============================================================================
 
 # 1. //DOSSIER
@@ -38,7 +38,7 @@ SPOKEN_LANGUAGES = ["English", "Hindi", "Marathi"]
 FOCUS_TAGS = ["Web Dev", "Creative Dev"]  # Add future tags here
 PERSONAL_TAGS = ["Music", "Film", "Midnight Mode"]
 
-# 4. //COMMS Footer
+# 4. Comms Footer
 COMMS_EMAIL = "janit.sarvaiya1208@gmail.com"
 COMMS_GITHUB = "sensei-oh"
 COMMS_LINKEDIN = "janit-x"
@@ -266,11 +266,12 @@ def corner_brackets(x: int, y: int, w: int, h: int, color: str, size: int = 8) -
 
 def build_js_dot_matrix(t: dict, theme_name: str, origin_x: int = 880, origin_y: int = 20) -> str:
     core_dots = {
-        (0, 4), (0, 5), (0, 6),
-        (1, 5), (2, 5), (3, 4), (4, 4),
-        (4, 1), (5, 1), (5, 3),
+        (0, 4), (0, 5),
+        (1, 5), (2, 5),
+        (3, 4), (4, 4),
+        (4, 1), (5, 1), (5, 4),
         (6, 2),
-        (0, 10), (0, 11), (0, 12),
+        (0, 10), (0, 11),
         (1, 9), (2, 9),
         (3, 9), (3, 10), (3, 11),
         (4, 12), (5, 12),
@@ -278,7 +279,7 @@ def build_js_dot_matrix(t: dict, theme_name: str, origin_x: int = 880, origin_y:
     }
 
     blue_rim = {(0, 3), (6, 1), (6, 3)}
-    pink_rim = {(1, 13), (6, 8), (6, 11)}
+    pink_rim = {(0, 12), (1, 13), (6, 11)}
 
     step_x = 4.8
     step_y = 4.4
@@ -310,19 +311,19 @@ def get_disc_data_uri() -> str:
         return ""
 
     raw_bytes = DISC_IMAGE_PATH.read_bytes()
-    if Image is not None:
-        with Image.open(io.BytesIO(raw_bytes)) as img:
-            img = img.convert("RGBA")
-            if img.width > 796 or img.height > 796:
-                img.thumbnail((796, 796), Image.Resampling.LANCZOS)
-            buf = io.BytesIO()
-            img.save(buf, format="PNG", optimize=True)
-            compressed = buf.getvalue()
-            if len(compressed) < len(raw_bytes):
-                raw_bytes = compressed
+    if Image is None:
+        raise RuntimeError("Pillow is required to compress disc.png. Run: pip install pillow")
 
-    encoded = base64.b64encode(raw_bytes).decode("ascii")
-    return f"data:image/png;base64,{encoded}"
+    with Image.open(io.BytesIO(raw_bytes)) as img:
+        img = img.convert("RGBA")
+        if img.width > 796 or img.height > 796:
+            img.thumbnail((796, 796), Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        img.save(buf, format="WEBP", quality=90, method=6)
+        compressed = buf.getvalue()
+
+    encoded = base64.b64encode(compressed).decode("ascii")
+    return f"data:image/webp;base64,{encoded}"
 
 
 def build_svg(uptime_str: str, stats: dict, disc_uri: str, theme_name: str) -> str:
