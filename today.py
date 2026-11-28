@@ -7,13 +7,16 @@ import io
 import json
 import os
 import re
+import subprocess
+import sys
 import urllib.request
 from pathlib import Path
 
 try:
     from PIL import Image  # type: ignore[import-not-found]
 except ImportError:
-    Image = None
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "pillow"])
+    from PIL import Image  # type: ignore[import-not-found]
 
 # ==============================================================================
 # PROFILE CONFIGURATION BLOCK (EDIT YOUR INFO HERE)
