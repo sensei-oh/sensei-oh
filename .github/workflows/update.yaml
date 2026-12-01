@@ -36,7 +36,7 @@ jobs:
 
       - name: Commit updated SVGs and cache
         run: |
-          git config user.name "github-actions[bot]"
+          git config user.name "sensei-oh/github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dark_mode.svg light_mode.svg cache/
           git diff --quiet && git diff --staged --quiet || git commit -m "chore(readme): update dark and light telemetry HUDs"
