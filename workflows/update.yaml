@@ -42,13 +42,13 @@ jobs:
           mkdir -p cache
           python today.py
 
-      - name: Commit updated SVGs and cache
+            - name: Commit changes
         run: |
-          git config user.name "sensei-oh(github-actions[bot])"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dark_mode.svg light_mode.svg cache/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(readme): update dark and light telemetry HUDs"
+          git diff --cached --quiet || (
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config user.name "sensei-oh/GitHub-Actions-Bot"
+            git commit -m "chore: update README stats [skip ci]"
             git pull --rebase -X theirs origin main
             git push origin main
-          fi
+          )
